@@ -13,16 +13,21 @@ export const onRequestGet: PagesFunction<Env> = async () => {
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY || !env.CONTACT_TO_EMAIL) {
-    return redirectToContact(request, 'error=config');
-  }
-
   let form: FormData;
 
   try {
     form = await request.formData();
   } catch {
     return redirectToContact(request, 'error=invalid');
+  }
+
+  const honeypot = form.get('company');
+  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
+    return redirectToContact(request, 'sent=1');
+  }
+
+  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY || !env.CONTACT_TO_EMAIL) {
+    return redirectToContact(request, 'error=config');
   }
 
   const parsed = parseContactForm(form);

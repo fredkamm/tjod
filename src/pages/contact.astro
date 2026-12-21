@@ -17,7 +17,7 @@ import { site } from '../data/site';
   <ContactForm />
 </BaseLayout>
 
-<script>
+<script define:vars={{ phone: site.phone }}>
   const status = document.getElementById('contact-status');
   const params = new URLSearchParams(window.location.search);
 
@@ -26,6 +26,6 @@ import { site } from '../data/site';
     status.textContent = 'Thanks. Your message was sent.';
   } else if (status && params.get('error')) {
     status.hidden = false;
-    status.textContent = 'The message could not be sent. Please try again or call (610) 348-4448.';
+    status.textContent = `The message could not be sent. Please try again or call ${phone}.`;
   }
 </script>

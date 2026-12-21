@@ -41,8 +41,15 @@ export async function sendContactEmail(options: {
       }),
     });
 
-    return response.ok;
-  } catch {
+    if (!response.ok) {
+      const body = await response.text();
+      console.error('Resend request failed', response.status, body);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Resend request failed', error);
     return false;
   }
 }

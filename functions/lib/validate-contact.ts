@@ -16,6 +16,10 @@ function readField(form: FormData, key: string): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function collapseControlChars(value: string): string {
+  return value.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 function digitCount(value: string): number {
   return (value.match(/\d/g) ?? []).length;
 }
@@ -23,8 +27,8 @@ function digitCount(value: string): number {
 export function parseContactForm(
   form: FormData,
 ): { ok: true; data: ContactPayload } | { ok: false; error: string } {
-  const name = readField(form, 'name');
-  const phone = readField(form, 'phone');
+  const name = collapseControlChars(readField(form, 'name'));
+  const phone = collapseControlChars(readField(form, 'phone'));
   const message = readField(form, 'message');
   const turnstileToken = readField(form, 'cf-turnstile-response');
 
