@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Services"
+  description={`Kitchen, bathroom, basement, plumbing, electrical, carpentry, and home repair services from ${site.brandName}.`}
+>
+  <h1>Services</h1>
+  <p>
+    {site.brandName} handles home repair and improvement across {site.serviceArea}.
+  </p>
+  <ul>
+    {
+      services.map((service) => (
+        <li>
+          <h2>{service.title}</h2>
+          <p>{service.summary}</p>
+          <p>{service.details}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

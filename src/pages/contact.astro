@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${site.brandName} at ${site.phone} or ${site.email}.`}
+>
+  <h1>Contact</h1>
+  <p>
+    Call <a href={site.phoneHref}>{site.phone}</a> or email
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+  <p id="contact-status" hidden></p>
+  <ContactForm />
+</BaseLayout>
+
+<script>
+  const status = document.getElementById('contact-status');
+  const params = new URLSearchParams(window.location.search);
+
+  if (status && params.get('sent') === '1') {
+    status.hidden = false;
+    status.textContent = 'Thanks. Your message was sent.';
+  } else if (status && params.get('error')) {
+    status.hidden = false;
+    status.textContent = 'The message could not be sent. Please try again or call (610) 348-4448.';
+  }
+</script>
