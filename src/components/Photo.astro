@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import type { SiteImage } from '../data/images';
+
+interface Props {
+  image: SiteImage;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+}
+
+const { image, sizes, widths = [480, 800, 1200], priority = false } = Astro.props;
+---
+
+<Image
+  src={image.src}
+  alt={image.alt}
+  widths={widths}
+  sizes={sizes}
+  class="cover"
+  style={image.position ? `object-position: ${image.position}` : undefined}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+/>

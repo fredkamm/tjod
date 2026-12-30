@@ -5,61 +5,64 @@ export type Service = {
   details: string;
 };
 
-export const services: Service[] = [
+export type ServiceGroup = {
+  title: string;
+  services: Service[];
+};
+
+export const serviceGroups: ServiceGroup[] = [
   {
-    slug: 'kitchens',
-    title: 'Kitchens',
-    summary:
-      'Kitchen remodeling, cabinet work, fixture updates, and finish carpentry that make the room work the way you live.',
-    details:
-      'From cabinet installation and countertop coordination to lighting, flooring transitions, and the finishing details that pull a kitchen together.',
+    title: 'Home Repair & Trades',
+    services: [
+      {
+        slug: 'home-repairs-maintenance',
+        title: 'Home Repairs & Maintenance',
+        summary: 'Drywall, trim, carpentry, and painting.',
+        details:
+          'Drywall repair, trim and finish carpentry, interior and exterior painting, and the ongoing maintenance that keeps a home in excellent condition.',
+      },
+      {
+        slug: 'plumbing',
+        title: 'Plumbing',
+        summary: 'Faucets, fixtures, toilets, and pipe repairs.',
+        details:
+          'Leak repair, faucet and fixture installation, toilet replacement, and supply and drain work handled with care for the rest of the house.',
+      },
+      {
+        slug: 'electrical',
+        title: 'Electrical',
+        summary: 'Lighting, outlets, switches, and ceiling fans.',
+        details:
+          'Light fixture and ceiling fan installation, outlet and switch replacement, and electrical repairs for safer, more useful rooms.',
+      },
+    ],
   },
   {
-    slug: 'bathrooms',
-    title: 'Bathrooms',
-    summary:
-      'Bathroom remodels, fixture replacements, tile work, and moisture-conscious updates built for daily use.',
-    details:
-      'Vanities, tubs, showers, toilets, ventilation, and the carpentry and finish work that make a bathroom feel complete.',
-  },
-  {
-    slug: 'basements',
-    title: 'Basements',
-    summary:
-      'Basement finishing, framing, drywall, flooring, and the practical upgrades that turn unused space into usable rooms.',
-    details:
-      'Layout changes, insulation, trim, doors, and the repair work that prepares a basement for everyday living.',
-  },
-  {
-    slug: 'plumbing',
-    title: 'Plumbing',
-    summary:
-      'Fixture installation, leak repair, supply and drain work, and the plumbing updates that keep a home running.',
-    details:
-      'Faucets, toilets, valves, disposals, and related repairs handled with care for the rest of the house.',
-  },
-  {
-    slug: 'electrical',
-    title: 'Electrical',
-    summary:
-      'Lighting, outlets, switches, ceiling fans, and electrical fixture work for safer, more useful rooms.',
-    details:
-      'Device replacements, fixture installs, and the electrical updates that support remodels and everyday repairs.',
-  },
-  {
-    slug: 'carpentry-trim',
-    title: 'Carpentry & Trim',
-    summary:
-      'Custom carpentry, doors, trim, molding, shelving, and the woodwork that gives a home its finished character.',
-    details:
-      'Interior trim, built-ins, stair and railing repairs, and precise carpentry for remodels and restoration.',
-  },
-  {
-    slug: 'home-repairs-maintenance',
-    title: 'Home Repairs & Maintenance',
-    summary:
-      'Reliable repair and maintenance across the house, from sticking doors and damaged trim to the work that keeps a home in good order.',
-    details:
-      'Seasonal upkeep, punch-list repairs, and the skilled attention that protects the rest of your investment.',
+    title: 'Around the House',
+    services: [
+      {
+        slug: 'flooring-tile',
+        title: 'Flooring & Tile',
+        summary: 'Floor installation, tile work, and repairs.',
+        details:
+          'New flooring and tile installation, replacement of worn surfaces, and repairs that restore a clean, durable finish.',
+      },
+      {
+        slug: 'windows-doors',
+        title: 'Windows & Doors',
+        summary: 'Window and door installation and repairs.',
+        details:
+          'Installation, replacement, and repair of windows and interior and exterior doors so they fit, seal, and operate properly.',
+      },
+      {
+        slug: 'cabinet-installation-repair',
+        title: 'Cabinet Installation & Repair',
+        summary: 'New cabinets, replacements, and repairs.',
+        details:
+          'Cabinet installation and replacement, along with repairs to doors, drawers, hinges, and hardware.',
+      },
+    ],
   },
 ];
+
+export const services: Service[] = serviceGroups.flatMap((group) => group.services);

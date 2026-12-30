@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { logo } from '../data/images';
+
+interface Props {
+  height: number;
+  class?: string;
+  priority?: boolean;
+}
+
+const { height, class: className, priority = false } = Astro.props;
+---
+
+<Image
+  src={logo.src}
+  alt={logo.alt}
+  height={height}
+  densities={[1, 2]}
+  class={className}
+  loading={priority ? 'eager' : 'lazy'}
+/>

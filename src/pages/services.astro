@@ -1,26 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { services } from '../data/services';
+import { serviceGroups, services } from '../data/services';
 import { site } from '../data/site';
+
+const serviceNames = services.map((service) => service.title).join(', ');
 ---
 
-<BaseLayout
-  title="Services"
-  description={`Kitchen, bathroom, basement, plumbing, electrical, carpentry, and home repair services from ${site.brandName}.`}
->
+<BaseLayout title="Services" description={`${site.brandName} services: ${serviceNames}.`}>
   <h1>Services</h1>
   <p>
-    {site.brandName} handles home repair and improvement across {site.serviceArea}.
+    {`${site.brandName} handles repairs, replacements, installations, and maintenance across ${site.serviceArea}.`}
   </p>
-  <ul>
-    {
-      services.map((service) => (
-        <li>
-          <h2>{service.title}</h2>
-          <p>{service.summary}</p>
-          <p>{service.details}</p>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    serviceGroups.map((group) => (
+      <section>
+        <h2>{group.title}</h2>
+        {group.services.map((service) => (
+          <section id={service.slug}>
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+            <p>{service.details}</p>
+          </section>
+        ))}
+      </section>
+    ))
+  }
 </BaseLayout>

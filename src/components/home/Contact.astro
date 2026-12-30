@@ -1,0 +1,100 @@
+---
+import ContactForm from '../ContactForm.astro';
+import { site } from '../../data/site';
+---
+
+<section class="contact-shell" id="contact">
+  <div class="contact on-dark">
+    <div>
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's Get It Done.</h2>
+      <a class="phone" href={site.phoneHref}>{site.phone}</a>
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="area">Serving {site.serviceArea}</p>
+    </div>
+    <ContactForm styled />
+  </div>
+</section>
+
+<style>
+  .contact-shell {
+    padding: 96px 40px 0;
+    background: #fff;
+  }
+
+  .contact {
+    background: var(--color-forest);
+    border-radius: 32px;
+    color: #fff;
+    padding: 72px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 80px;
+    align-items: center;
+  }
+
+  h2 {
+    font-size: 60px;
+    margin: 14px 0 28px;
+  }
+
+  .phone {
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .email {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    font-size: 20px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-green);
+    overflow-wrap: anywhere;
+  }
+
+  .area {
+    margin: 24px 0 0;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (max-width: 1180px) {
+    .contact {
+      padding: 64px 48px;
+      gap: 48px;
+    }
+
+    .phone {
+      font-size: 34px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .contact-shell {
+      padding: 56px 14px 0;
+    }
+
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 24px;
+      padding: 40px 22px;
+      gap: 32px;
+    }
+
+    h2 {
+      font-size: 40px;
+    }
+
+    .phone {
+      font-size: clamp(28px, 9vw, 34px);
+    }
+
+    .email {
+      font-size: clamp(15px, 4.4vw, 20px);
+    }
+  }
+</style>

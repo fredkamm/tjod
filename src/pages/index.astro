@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Services from '../components/home/Services.astro';
+import Work from '../components/home/Work.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
 import { site } from '../data/site';
 ---
 
 <BaseLayout title={site.brandName} description={`${site.tagline} Serving ${site.serviceArea}.`}>
-  <h1>{site.brandName}</h1>
-  <p>{site.tagline}</p>
-  <p>Serving {site.serviceArea} since {site.established}.</p>
-  <p>
-    Call <a href={site.phoneHref}>{site.phone}</a>
-  </p>
+  <div class="home">
+    <Hero />
+    <Services />
+    <Work />
+    <About />
+    <Contact />
+  </div>
 </BaseLayout>

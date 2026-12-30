@@ -1,63 +1,99 @@
 ---
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
----
-
-<form method="post" action="/api/contact">
-  <div class="hp-field" aria-hidden="true">
-    <label for="contact-company">Company</label>
-    <input
-      id="contact-company"
-      name="company"
-      type="text"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
-    />
-  </div>
-  <p>
-    <label for="contact-name">Name</label>
-    <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" />
-  </p>
-  <p>
-    <label for="contact-phone">Phone</label>
-    <input
-      id="contact-phone"
-      name="phone"
-      type="tel"
-      autocomplete="tel"
-      required
-      maxlength="30"
-    />
-  </p>
-  <p>
-    <label for="contact-message">Message</label>
-    <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" rows="6"
-    ></textarea>
-  </p>
-  {
-    turnstileSiteKey ? (
-      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="contact" />
-    ) : (
-      <p>Turnstile site key is not configured yet.</p>
-    )
-  }
-  <p>
-    <button type="submit">Send message</button>
-  </p>
-</form>
-
-{
-  turnstileSiteKey && (
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  )
+interface Props {
+  /** Apply the homepage card styling. */
+  styled?: boolean;
 }
 
+const { styled = false } = Astro.props;
+---
+
+{/* Visual only for now: submitting does nothing. */}
+<form class:list={{ cform: styled }} onsubmit="return false">
+  <div class="two">
+    <div>
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" />
+    </div>
+    <div>
+      <label for="contact-phone">Phone</label>
+      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" />
+    </div>
+  </div>
+  <div>
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="message"></textarea>
+  </div>
+  <button class:list={{ 'btn btn-green': styled }} type="submit">Send message</button>
+</form>
+
 <style>
-  .hp-field {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+  .cform {
+    background: #fff;
+    color: var(--color-charcoal);
+    border-radius: 22px;
+    padding: 36px 38px 38px;
+  }
+
+  .cform :focus-visible {
+    outline-color: var(--color-green);
+  }
+
+  .cform label {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 16px 0 6px;
+    color: var(--color-forest);
+  }
+
+  .cform .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .cform .two label {
+    margin-top: 0;
+  }
+
+  .cform input,
+  .cform textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-field-line);
+    border-radius: 10px;
+    background: var(--color-field);
+  }
+
+  .cform textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .cform .btn {
+    margin-top: 22px;
+    line-height: normal;
+  }
+
+  @media (max-width: 900px) {
+    .cform {
+      padding: 26px 20px;
+    }
+
+    .cform .two {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .cform .two > div + div label {
+      margin-top: 16px;
+    }
+
+    .cform .btn {
+      width: 100%;
+    }
   }
 </style>

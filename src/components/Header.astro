@@ -1,24 +1,253 @@
 ---
+import Logo from './Logo.astro';
+import PhoneIcon from './PhoneIcon.astro';
 import { navLinks, site } from '../data/site';
+
+const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const currentPath = withSlash(Astro.url.pathname);
 ---
 
-<header>
-  <p>
-    <a href="/">{site.brandName}</a>
-  </p>
-  <p>{site.tagline}</p>
-  <nav aria-label="Primary">
-    <ul>
-      {
-        navLinks.map((link) => (
-          <li>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <p>
-    <a href={site.phoneHref}>{site.phone}</a>
-  </p>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="logo" href="/">
+      <Logo height={80} priority />
+    </a>
+
+    <nav id="primary-nav" aria-label="Primary">
+      <ul>
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-green call" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
+        <PhoneIcon />
+        <span>Call <span class="call-number">{site.phone}</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path class="icon-open" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="icon-close" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('nav');
+
+  if (header && toggle && nav) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.toggleAttribute('data-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = !isOpen();
+      setOpen(open);
+      // The nav precedes the toggle in the DOM, so move focus into it.
+      if (open) nav.querySelector('a')?.focus();
+    });
+    nav.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
+    });
+    header.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (isOpen() && next && !header.contains(next)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', () => setOpen(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 40;
+    background: #fff;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 112px;
+  }
+
+  .logo {
+    justify-self: start;
+    padding-right: 32px;
+  }
+
+  .logo :global(img) {
+    height: 80px;
+    width: auto;
+  }
+
+  ul {
+    display: flex;
+    gap: 40px;
+  }
+
+  ul a {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--color-charcoal);
+    white-space: nowrap;
+  }
+
+  ul a:hover,
+  ul a[aria-current='page'] {
+    color: var(--color-green);
+  }
+
+  .actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .call {
+    padding: 14px 24px;
+  }
+
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    color: var(--color-forest);
+    cursor: pointer;
+  }
+
+  .menu-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-close,
+  [data-open] .icon-open {
+    display: none;
+  }
+
+  [data-open] .icon-close {
+    display: inline;
+  }
+
+  @media (max-width: 1180px) {
+    ul {
+      gap: 26px;
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .bar {
+      gap: 16px;
+      padding: 0 28px;
+    }
+
+    .logo {
+      padding-right: 0;
+    }
+
+    ul {
+      gap: 18px;
+    }
+
+    .call {
+      font-size: 15px;
+      padding: 12px 16px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .bar {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      height: 84px;
+      padding: 0 22px;
+    }
+
+    .logo :global(img) {
+      height: 58px;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--color-line-soft);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+      padding: 8px 22px 16px;
+    }
+
+    [data-open] nav {
+      display: block;
+    }
+
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    li + li {
+      border-top: 1px solid var(--color-line-soft);
+    }
+
+    ul a {
+      display: block;
+      padding: 14px 4px;
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .call-number {
+      display: none;
+    }
+  }
+</style>

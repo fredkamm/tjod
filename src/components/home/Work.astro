@@ -1,0 +1,97 @@
+---
+import Photo from '../Photo.astro';
+import { homeImages } from '../../data/images';
+---
+
+<section class="work" id="work">
+  <div class="wrap-inner">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Our Work</div>
+        <h2 class="section-title">Work We're Proud Of</h2>
+      </div>
+      <a class="text-link" href="/gallery/">View project gallery →</a>
+    </div>
+    <div class="cards">
+      {
+        homeImages.work.map((item) => (
+          <figure>
+            <div class="photo">
+              <Photo image={item} sizes="(max-width: 900px) 100vw, 360px" />
+            </div>
+            <figcaption>
+              <b>{item.title}</b>
+              <span>{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding: 112px 0 116px;
+    background: #fff;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 44px;
+  }
+
+  .head a {
+    color: var(--color-forest);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .photo {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 360px;
+    background: var(--color-placeholder);
+  }
+
+  figcaption {
+    margin-top: 18px;
+  }
+
+  figcaption b {
+    display: block;
+    font-size: 22px;
+    color: var(--color-forest);
+  }
+
+  figcaption span {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .work {
+      padding: 64px 0 68px;
+    }
+
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .photo {
+      height: 250px;
+    }
+  }
+</style>

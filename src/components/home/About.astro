@@ -1,0 +1,81 @@
+---
+import Photo from '../Photo.astro';
+import { homeImages } from '../../data/images';
+import { site } from '../../data/site';
+---
+
+<section class="about" id="about">
+  <div class="wrap-inner grid-layout">
+    <figure>
+      <Photo image={homeImages.about} sizes="(max-width: 900px) 100vw, 480px" />
+    </figure>
+    <div>
+      <div class="eyebrow">About Tom</div>
+      <h2 class="section-title">Local Experience Since {site.established}</h2>
+      <p>
+        {`${site.brandName} is a family-run business serving homeowners throughout ${site.serviceArea}. Tom brings hands-on craftsmanship and honest communication to every repair, replacement, and installation.`}
+      </p>
+      <p>You work directly with Tom from the first call to the final walkthrough.</p>
+      <div class="callout">"{site.tagline}"</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-sage);
+    padding: 104px 0;
+  }
+
+  .grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  figure {
+    border-radius: 24px;
+    overflow: hidden;
+    height: 520px;
+  }
+
+  p {
+    font-size: 19px;
+    color: var(--color-body);
+    margin: 22px 0 0;
+  }
+
+  .callout {
+    margin-top: 36px;
+    padding: 6px 0 6px 26px;
+    border-left: 4px solid var(--color-green);
+    font-family: var(--font-serif);
+    font-size: 36px;
+    color: var(--color-green);
+    line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      padding: 64px 0;
+    }
+
+    .grid-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    figure {
+      height: 320px;
+    }
+
+    p {
+      font-size: 17px;
+    }
+
+    .callout {
+      font-size: 28px;
+    }
+  }
+</style>
