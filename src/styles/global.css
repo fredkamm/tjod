@@ -7,6 +7,7 @@
   --color-cream: #f6f3ec;
   --color-sage: #f1f6f3;
   --color-green: #00a651;
+  --color-green-dark: #087a3d;
   --color-mint: #7fe0a8;
   --color-mint-soft: #e6f6ed;
   --color-forest: #0b3b24;
@@ -15,7 +16,6 @@
   --color-line-soft: #eae7de;
   --color-muted: #5c5f5a;
   --color-body: #3f423d;
-  --color-subtle: #8a8c86;
   --color-field: #fafaf8;
   --color-field-line: #d8d6ce;
   --color-placeholder: #eeeeee;
@@ -71,6 +71,7 @@
     font-size: 52px;
     color: var(--color-forest);
     margin-top: 12px;
+    text-wrap: balance;
   }
 
   .eyebrow {
@@ -78,7 +79,7 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-green);
+    color: var(--color-green-dark);
   }
 
   .on-dark .eyebrow {
@@ -108,7 +109,7 @@
   }
 
   .btn-green {
-    background: var(--color-green);
+    background: var(--color-green-dark);
     color: #fff;
   }
 
@@ -138,6 +139,11 @@
 
     .section-title {
       font-size: 36px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
     }
   }
 }

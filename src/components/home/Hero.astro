@@ -28,7 +28,12 @@ import { site } from '../../data/site';
     </div>
     <div class="art">
       <div class="main">
-        <Photo image={homeImages.heroMain} sizes="(max-width: 900px) 100vw, 45vw" priority />
+        <Photo
+          image={homeImages.heroMain}
+          widths={[480, 800, 1200, 1600, 2000]}
+          sizes="(max-width: 900px) 100vw, 45vw"
+          priority
+        />
       </div>
       <div class="inset">
         <Photo
@@ -66,6 +71,7 @@ import { site } from '../../data/site';
     font-size: 76px;
     margin: 22px 0 24px;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   .sub {
@@ -79,12 +85,13 @@ import { site } from '../../data/site';
     display: flex;
     align-items: center;
     gap: 30px;
+    padding-bottom: 28px;
   }
 
   .foot {
     margin-top: auto;
     margin-bottom: 44px;
-    padding-top: 56px;
+    padding-top: 24px;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
     gap: 14px;
@@ -159,7 +166,12 @@ import { site } from '../../data/site';
 
     .actions {
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 12px 14px;
+      padding-bottom: 24px;
+    }
+
+    .actions .btn {
+      padding: 14px 20px;
     }
 
     .foot {

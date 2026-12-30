@@ -9,31 +9,37 @@ npm install
 npm run dev
 ```
 
-The site runs at `http://localhost:4321`. The contact form posts to `/api/contact`, which is a Cloudflare Pages Function and is available after deploy (or when running the Pages Functions runtime).
+The site runs at `http://localhost:4321`. The contact form is visual only for now and does not submit. A Cloudflare Pages Function for it exists at `/api/contact` and is available after deploy (or when running the Pages Functions runtime).
 
-## Adding photos
+## Photos and logo
 
-Place project photos in `src/assets/images/` using the matching category folder:
+Project photos live in `src/assets/images/`, in these folders:
 
-- `kitchens/`
-- `bathrooms/`
-- `basements/`
-- `carpentry/`
-- `exterior/`
-- `general/`
+- `additions/`
+- `bathroom/`
+- `carousel/`
+- `decks/`
+- `flooring/`
+- `kitchen/`
+- `walls/`
+- `windows/`
 
-Astro optimizes images imported from `src/assets` at build time through `astro:assets`. Import a photo in a page or component like this:
+The logo is `src/assets/brand/handyman_logo.png`.
 
-```astro
----
-import { Image } from 'astro:assets';
-import kitchenPhoto from '../assets/images/kitchens/example.jpg';
----
+All image choices are in `src/data/images.ts`. To swap a photo, change its import and update its `alt` text. The optional `position` value sets the CSS `object-position` used for cropping. Work photos also have a `title` and `caption`.
 
-<Image src={kitchenPhoto} alt="Finished kitchen remodel" />
+```ts
+import heroMain from '../assets/images/carousel/kitchen_6.webp';
+
+// inside homeImages
+heroMain: {
+  src: heroMain,
+  alt: 'Kitchen interior',
+  position: '50% 50%',
+},
 ```
 
-Logo files belong in `src/assets/brand/` as `tjod-logo-transparent.png` and `tjod-logo-white.png`.
+Astro optimizes these images at build time through `astro:assets`. Components display them with `src/components/Photo.astro` and `src/components/Logo.astro`.
 
 ## Deploying to Cloudflare Pages
 
@@ -44,6 +50,7 @@ Logo files belong in `src/assets/brand/` as `tjod-logo-transparent.png` and `tjo
    - `TURNSTILE_SECRET_KEY`
    - `PUBLIC_TURNSTILE_SITE_KEY`
    - `CONTACT_TO_EMAIL`
+   - `PUBLIC_ALLOW_INDEXING`: every page includes a `noindex` tag unless this is set to `true`. Set it to `true` and rebuild when the site is ready for search engines.
 4. Verify `tjodhandyman.com` in Resend so the contact form can send from `noreply@tjodhandyman.com`.
 5. Point `tjodhandyman.com` at the Pages project.
 

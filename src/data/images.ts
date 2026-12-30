@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import logoSrc from '../assets/brand/handyman_logo.png';
-import heroMain from '../assets/images/flooring/flooring_1.webp';
+import heroMain from '../assets/images/carousel/kitchen_6.webp';
 import heroInset from '../assets/images/decks/deck_4.webp';
 import frontDoor from '../assets/images/windows/doors_2.webp';
-import tileFlooring from '../assets/images/flooring/flooring_5.webp';
-import accentWall from '../assets/images/walls/wall_2.webp';
-import aboutPhoto from '../assets/images/decks/stairs_1.webp';
+import vanity from '../assets/images/bathroom/IMG_2019.webp';
+import shower from '../assets/images/carousel/bathroom.webp';
+import aboutPhoto from '../assets/images/carousel/kitchen_1.webp';
 import { site } from './site';
 
 export type SiteImage = {
@@ -33,35 +33,39 @@ export const homeImages: {
 } = {
   heroMain: {
     src: heroMain,
-    alt: 'Flooring project',
+    alt: 'Kitchen interior',
+    position: '50% 50%',
   },
   heroInset: {
     src: heroInset,
-    alt: 'Deck project',
+    alt: 'Outdoor deck',
   },
   work: [
     {
       src: frontDoor,
-      alt: 'Front door and entry project',
-      title: 'Front Door & Entry',
+      alt: 'Newly installed front door',
+      title: 'Front Door Installation',
       caption: 'Windows & Doors',
+      position: '50% 65%',
     },
     {
-      src: tileFlooring,
-      alt: 'Tile flooring project',
-      title: 'Tile Flooring',
+      src: vanity,
+      alt: 'Bathroom vanity with fixtures and lighting',
+      title: 'Vanity & Fixture Installation',
+      caption: 'Plumbing & Lighting',
+      position: '50% 62%',
+    },
+    {
+      src: shower,
+      alt: 'Tiled shower with fixtures',
+      title: 'Shower Tile & Fixtures',
       caption: 'Flooring & Tile',
-    },
-    {
-      src: accentWall,
-      alt: 'Wood accent wall project',
-      title: 'Wood Accent Wall',
-      caption: 'Carpentry',
-      position: 'center top',
+      position: '50% 60%',
     },
   ],
   about: {
     src: aboutPhoto,
-    alt: 'Stair work by Tom',
+    alt: 'Kitchen with work completed by Tom',
+    position: '50% 50%',
   },
 };

@@ -6,7 +6,7 @@ import '@fontsource/dm-serif-display/400.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
-import { brand, defaultDescription, site } from '../data/site';
+import { defaultDescription, site } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -26,8 +26,6 @@ const {
 const pageTitle = title === site.brandName ? title : `${title} | ${site.brandName}`;
 const canonicalUrl = new URL(canonicalPath, site.domain).href;
 const hideFromSearch = noindex || import.meta.env.PUBLIC_ALLOW_INDEXING !== 'true';
-
-const brandColors = `:root{--color-green:${brand.colors.primaryGreen};--color-forest:${brand.colors.deepForest};--color-charcoal:${brand.colors.charcoal};--color-cream:${brand.colors.warmCream};}`;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -57,7 +55,6 @@ const localBusinessSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
-    <style is:inline set:html={brandColors}></style>
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />

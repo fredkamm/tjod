@@ -10,7 +10,7 @@ const currentPath = withSlash(Astro.url.pathname);
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="logo" href="/">
-      <Logo height={80} priority />
+      <Logo height={100} priority />
     </a>
 
     <nav id="primary-nav" aria-label="Primary">
@@ -28,7 +28,7 @@ const currentPath = withSlash(Astro.url.pathname);
     </nav>
 
     <div class="actions">
-      <a class="btn btn-green call" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
+      <a class="btn call" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
         <PhoneIcon />
         <span>Call <span class="call-number">{site.phone}</span></span>
       </a>
@@ -105,34 +105,39 @@ const currentPath = withSlash(Astro.url.pathname);
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    height: 112px;
+    height: 124px;
   }
 
   .logo {
     justify-self: start;
-    padding-right: 32px;
   }
 
   .logo :global(img) {
-    height: 80px;
+    height: 100px;
     width: auto;
   }
 
   ul {
     display: flex;
-    gap: 40px;
+    gap: 38px;
   }
 
   ul a {
     font-weight: 500;
-    font-size: 16px;
+    font-size: 18px;
     color: var(--color-charcoal);
     white-space: nowrap;
   }
 
   ul a:hover,
   ul a[aria-current='page'] {
-    color: var(--color-green);
+    color: var(--color-forest);
+  }
+
+  ul a[aria-current='page'] {
+    font-weight: 700;
+    text-decoration: underline 2px var(--color-green);
+    text-underline-offset: 6px;
   }
 
   .actions {
@@ -143,7 +148,23 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   .call {
-    padding: 14px 24px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 1px solid var(--color-forest);
+    background: transparent;
+    color: var(--color-forest);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+
+  .call:hover {
+    background: var(--color-mint-soft);
+  }
+
+  .call :global(svg) {
+    width: 17px;
+    height: 17px;
   }
 
   .menu-toggle {
@@ -172,8 +193,16 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   @media (max-width: 1180px) {
+    .logo :global(img) {
+      height: 92px;
+    }
+
     ul {
-      gap: 26px;
+      gap: 24px;
+    }
+
+    ul a {
+      font-size: 17px;
     }
   }
 
@@ -183,8 +212,8 @@ const currentPath = withSlash(Astro.url.pathname);
       padding: 0 28px;
     }
 
-    .logo {
-      padding-right: 0;
+    .logo :global(img) {
+      height: 88px;
     }
 
     ul {
@@ -192,8 +221,8 @@ const currentPath = withSlash(Astro.url.pathname);
     }
 
     .call {
-      font-size: 15px;
-      padding: 12px 16px;
+      font-size: 14px;
+      padding: 9px 14px;
     }
   }
 
@@ -201,12 +230,17 @@ const currentPath = withSlash(Astro.url.pathname);
     .bar {
       grid-template-columns: 1fr auto;
       gap: 12px;
-      height: 84px;
+      height: 94px;
+    }
+
+    .call {
+      font-size: 15px;
+      padding: 9px 18px;
       padding: 0 22px;
     }
 
     .logo :global(img) {
-      height: 58px;
+      height: 74px;
     }
 
     .menu-toggle {
@@ -241,7 +275,7 @@ const currentPath = withSlash(Astro.url.pathname);
     ul a {
       display: block;
       padding: 14px 4px;
-      font-size: 18px;
+      font-size: 19px;
     }
   }
 

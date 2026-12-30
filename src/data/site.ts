@@ -19,14 +19,4 @@ export const navLinks = [
   { href: '/contact/', label: 'Contact' },
 ] as const;
 
-export const brand = {
-  colors: {
-    primaryGreen: '#00A651',
-    deepForest: '#0B3B24',
-    charcoal: '#1C1D24',
-    warmCream: '#F6F3EC',
-    white: '#FFFFFF',
-  },
-} as const;
-
 export const defaultDescription = `${site.brandName}. ${site.tagline} Serving ${site.serviceArea} since ${site.established}.`;
