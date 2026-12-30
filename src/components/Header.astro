@@ -107,7 +107,7 @@ const currentPath = withSlash(Astro.url.pathname);
 
 <style>
   .site-header {
-    --bar-height: 124px;
+    --bar-height: var(--header-height);
     --logo-height: 100px;
     position: fixed;
     top: 0;
@@ -119,13 +119,13 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   .site-header[data-shrunk] {
-    --bar-height: 76px;
+    --bar-height: var(--header-height-shrunk);
     --logo-height: 60px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
   }
 
   .header-spacer {
-    height: 124px;
+    height: var(--header-height);
   }
 
   .bar {
@@ -273,17 +273,11 @@ const currentPath = withSlash(Astro.url.pathname);
 
   @media (max-width: 900px) {
     .site-header {
-      --bar-height: 94px;
       --logo-height: 74px;
     }
 
     .site-header[data-shrunk] {
-      --bar-height: 68px;
       --logo-height: 52px;
-    }
-
-    .header-spacer {
-      height: 94px;
     }
 
     .bar {
@@ -332,12 +326,6 @@ const currentPath = withSlash(Astro.url.pathname);
       display: block;
       padding: 14px 4px;
       font-size: 19px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .call-number {
-      display: none;
     }
   }
 

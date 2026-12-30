@@ -40,12 +40,12 @@ import { site } from '../../data/site';
   }
 
   h2 {
-    font-size: 60px;
+    font-size: clamp(52px, 4.2vw, 70px);
     margin: 14px 0 28px;
   }
 
   .phone {
-    font-size: 42px;
+    font-size: clamp(36px, 2.9vw, 48px);
     font-weight: 700;
     color: #fff;
     display: block;
@@ -68,33 +68,14 @@ import { site } from '../../data/site';
     color: rgba(255, 255, 255, 0.75);
   }
 
-  @media (min-width: 1181px) {
-    h2 {
-      font-size: clamp(52px, 4.2vw, 70px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-    }
-
-    .phone {
-      font-size: clamp(36px, 2.9vw, 48px);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .email {
-      font-size: 20px;
-    }
-
-    .area {
-      font-size: 17px;
-    }
-  }
-
   @media (max-width: 1180px) {
     .contact {
       padding: 64px 48px;
       gap: 48px;
+    }
+
+    h2 {
+      font-size: 60px;
     }
 
     .phone {

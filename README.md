@@ -24,6 +24,8 @@ Project photos live in `src/assets/images/`, in these folders:
 - `walls/`
 - `windows/`
 
+Edited photos go in the `cleaned-up/` folder inside each category, for example `kitchen/cleaned-up/`.
+
 The logo is `src/assets/brand/handyman_logo.png`.
 
 All image choices are in `src/data/images.ts`. To swap a photo, change its import and update its `alt` text. The optional `position` value sets the CSS `object-position` used for cropping. Work photos also have a `title` and `caption`.

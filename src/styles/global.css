@@ -23,6 +23,18 @@
   --color-placeholder: #eeeeee;
 }
 
+:root {
+  --header-height: 124px;
+  --header-height-shrunk: 76px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-height: 94px;
+    --header-height-shrunk: 68px;
+  }
+}
+
 @layer base {
   html,
   body {

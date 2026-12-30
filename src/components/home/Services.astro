@@ -20,7 +20,7 @@ import { serviceGroups } from '../../data/services';
               <a class="row hover-card" data-reveal href={`/services/#${service.slug}`}>
                 <div>
                   <b>{service.title}</b>
-                  <span>{service.summary}</span>
+                  <span class="summary">{service.summary}</span>
                 </div>
                 <div class="arrow hover-arrow" aria-hidden="true"><span>→</span></div>
               </a>
@@ -88,7 +88,7 @@ import { serviceGroups } from '../../data/services';
     letter-spacing: -0.01em;
   }
 
-  .row span {
+  .summary {
     display: block;
     color: var(--color-muted);
     margin-top: 3px;

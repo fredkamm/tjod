@@ -12,7 +12,7 @@
  *   .hover-zoom          frame whose image zooms
  *   .nav-underline       growing underline inside a link
  *   .link-arrow          arrow inside a .text-link
- *   .field               input or textarea focus glow
+ *   .field               input or textarea transitions
  */
 
 :root {
@@ -96,7 +96,7 @@ main {
 
 .hover-arrow {
   background: var(--arrow-bg, var(--color-mint-soft));
-  color: var(--arrow-fg, var(--color-green));
+  color: var(--arrow-fg, var(--color-green-dark));
   transition:
     background-color var(--hover-duration) ease,
     color var(--hover-duration) ease;
@@ -141,17 +141,9 @@ main {
 }
 
 .field {
-  border-color: var(--color-field-line);
   transition:
     border-color var(--hover-duration) ease,
     box-shadow var(--hover-duration) ease;
-}
-
-.field:focus {
-  border-color: var(--color-green-dark);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-green) 20%, transparent);
-  outline: 2px solid transparent;
-  outline-offset: 0;
 }
 
 /* Active state: keyboard focus everywhere, hover only with a mouse. */
