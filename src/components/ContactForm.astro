@@ -5,6 +5,7 @@ interface Props {
 }
 
 const { styled = false } = Astro.props;
+const fieldClass = styled ? 'field' : undefined;
 ---
 
 {/* Visual only for now: submitting does nothing. */}
@@ -12,16 +13,16 @@ const { styled = false } = Astro.props;
   <div class="two">
     <div>
       <label for="contact-name">Name</label>
-      <input id="contact-name" name="name" type="text" autocomplete="name" />
+      <input class={fieldClass} id="contact-name" name="name" placeholder="Your name" type="text" autocomplete="name" />
     </div>
     <div>
       <label for="contact-phone">Phone</label>
-      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" />
+      <input class={fieldClass} id="contact-phone" name="phone" placeholder="Your phone number" type="tel" autocomplete="tel" />
     </div>
   </div>
   <div>
     <label for="contact-message">Message</label>
-    <textarea id="contact-message" name="message"></textarea>
+    <textarea class={fieldClass} id="contact-message" name="message" placeholder="What's your message?"></textarea>
   </div>
   <button class:list={{ 'btn btn-green': styled }} type="submit">Send message</button>
 </form>
@@ -63,9 +64,41 @@ const { styled = false } = Astro.props;
     font: inherit;
     font-size: 16px;
     padding: 14px 16px;
-    border: 1px solid var(--color-field-line);
+    border: 1.5px solid var(--color-field-line);
     border-radius: 10px;
     background: var(--color-field);
+    color: var(--color-charcoal);
+    opacity: 1;
+    cursor: text;
+    appearance: none;
+  }
+
+  .cform input::placeholder,
+  .cform textarea::placeholder {
+    color: var(--color-field-hint);
+    opacity: 1;
+  }
+
+  .cform input:focus::placeholder,
+  .cform textarea:focus::placeholder {
+    color: transparent;
+    opacity: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cform input:hover,
+    .cform textarea:hover {
+      border-color: var(--color-green-dark);
+    }
+  }
+
+  .cform input:focus,
+  .cform textarea:focus {
+    background: #fff;
+    border-color: var(--color-green-dark);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-green) 20%, transparent);
+    outline: 2px solid transparent;
+    outline-offset: 0;
   }
 
   .cform textarea {

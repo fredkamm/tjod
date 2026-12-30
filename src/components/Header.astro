@@ -19,7 +19,7 @@ const currentPath = withSlash(Astro.url.pathname);
           navLinks.map((link) => (
             <li>
               <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
-                {link.label}
+                <span class="nav-underline">{link.label}</span>
               </a>
             </li>
           ))
@@ -55,11 +55,22 @@ const currentPath = withSlash(Astro.url.pathname);
     </div>
   </div>
 </header>
+<div class="header-spacer" aria-hidden="true"></div>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = header?.querySelector<HTMLElement>('nav');
+
+  if (header) {
+    const updateSize = () => {
+      const y = window.scrollY;
+      if (y > 40) header.setAttribute('data-shrunk', '');
+      else if (y < 10) header.removeAttribute('data-shrunk');
+    };
+    updateSize();
+    window.addEventListener('scroll', updateSize, { passive: true });
+  }
 
   if (header && toggle && nav) {
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
@@ -96,16 +107,33 @@ const currentPath = withSlash(Astro.url.pathname);
 
 <style>
   .site-header {
-    position: relative;
-    z-index: 40;
+    --bar-height: 124px;
+    --logo-height: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
     background: #fff;
+    transition: box-shadow 200ms ease;
+  }
+
+  .site-header[data-shrunk] {
+    --bar-height: 76px;
+    --logo-height: 60px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-spacer {
+    height: 124px;
   }
 
   .bar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    height: 124px;
+    height: var(--bar-height);
+    transition: height 200ms ease;
   }
 
   .logo {
@@ -113,8 +141,10 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   .logo :global(img) {
-    height: 100px;
+    height: var(--logo-height);
     width: auto;
+    max-width: none;
+    transition: height 200ms ease;
   }
 
   ul {
@@ -129,15 +159,19 @@ const currentPath = withSlash(Astro.url.pathname);
     white-space: nowrap;
   }
 
-  ul a:hover,
+  ul a:focus-visible,
   ul a[aria-current='page'] {
     color: var(--color-forest);
   }
 
   ul a[aria-current='page'] {
     font-weight: 700;
-    text-decoration: underline 2px var(--color-green);
-    text-underline-offset: 6px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    ul a:hover {
+      color: var(--color-forest);
+    }
   }
 
   .actions {
@@ -150,16 +184,27 @@ const currentPath = withSlash(Astro.url.pathname);
   .call {
     min-height: 44px;
     padding: 9px 18px;
-    border: 1px solid var(--color-forest);
+    border: 1px solid var(--color-green-dark);
     background: transparent;
-    color: var(--color-forest);
+    color: var(--color-green-dark);
     font-size: 15px;
     font-weight: 500;
-    transition: background-color 0.2s;
   }
 
-  .call:hover {
-    background: var(--color-mint-soft);
+  .call:focus-visible {
+    background: var(--color-green-dark);
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .call:hover {
+      background: var(--color-green-dark);
+      color: #fff;
+    }
+  }
+
+  .call-number {
+    font-weight: 700;
   }
 
   .call :global(svg) {
@@ -193,8 +238,8 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   @media (max-width: 1180px) {
-    .logo :global(img) {
-      height: 92px;
+    .site-header {
+      --logo-height: 92px;
     }
 
     ul {
@@ -212,8 +257,8 @@ const currentPath = withSlash(Astro.url.pathname);
       padding: 0 28px;
     }
 
-    .logo :global(img) {
-      height: 88px;
+    .site-header {
+      --logo-height: 88px;
     }
 
     ul {
@@ -227,20 +272,27 @@ const currentPath = withSlash(Astro.url.pathname);
   }
 
   @media (max-width: 900px) {
-    .bar {
-      grid-template-columns: 1fr auto;
-      gap: 12px;
+    .site-header {
+      --bar-height: 94px;
+      --logo-height: 74px;
+    }
+
+    .site-header[data-shrunk] {
+      --bar-height: 68px;
+      --logo-height: 52px;
+    }
+
+    .header-spacer {
       height: 94px;
     }
 
-    .call {
-      font-size: 15px;
-      padding: 9px 18px;
-      padding: 0 22px;
+    .bar {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
     }
 
-    .logo :global(img) {
-      height: 74px;
+    .call {
+      display: none;
     }
 
     .menu-toggle {
@@ -257,6 +309,10 @@ const currentPath = withSlash(Astro.url.pathname);
       border-top: 1px solid var(--color-line-soft);
       box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
       padding: 8px 22px 16px;
+      max-height: calc(100vh - var(--bar-height));
+      max-height: calc(100dvh - var(--bar-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     [data-open] nav {
@@ -282,6 +338,15 @@ const currentPath = withSlash(Astro.url.pathname);
   @media (max-width: 480px) {
     .call-number {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .bar,
+    .logo :global(img),
+    .call {
+      transition: none;
     }
   }
 </style>

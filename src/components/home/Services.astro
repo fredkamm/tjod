@@ -4,7 +4,7 @@ import { serviceGroups } from '../../data/services';
 
 <section class="services" id="services">
   <div class="wrap-inner">
-    <div class="head">
+    <div class="head" data-reveal>
       <div>
         <div class="eyebrow">Services</div>
         <h2 class="section-title">What We Do</h2>
@@ -15,16 +15,14 @@ import { serviceGroups } from '../../data/services';
       {
         serviceGroups.map((group) => (
           <div>
-            <h3>{group.title}</h3>
+            <h3 data-reveal>{group.title}</h3>
             {group.services.map((service) => (
-              <a class="row" href={`/services/#${service.slug}`}>
+              <a class="row hover-card" data-reveal href={`/services/#${service.slug}`}>
                 <div>
                   <b>{service.title}</b>
                   <span>{service.summary}</span>
                 </div>
-                <div class="arrow" aria-hidden="true">
-                  →
-                </div>
+                <div class="arrow hover-arrow" aria-hidden="true"><span>→</span></div>
               </a>
             ))}
           </div>
@@ -76,15 +74,11 @@ import { serviceGroups } from '../../data/services';
     gap: 20px;
     align-items: center;
     background: #fff;
-    border: 1px solid var(--color-line-soft);
+    border-width: 1px;
+    border-style: solid;
     border-radius: 16px;
     padding: 26px 26px 26px 30px;
     margin-bottom: 14px;
-    transition: border-color 0.2s;
-  }
-
-  .row:hover {
-    border-color: var(--color-green);
   }
 
   .row b {
@@ -104,8 +98,6 @@ import { serviceGroups } from '../../data/services';
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: var(--color-mint-soft);
-    color: var(--color-green);
     display: grid;
     place-items: center;
     font-size: 22px;

@@ -3,7 +3,32 @@ import PhoneIcon from './PhoneIcon.astro';
 import { site } from '../data/site';
 ---
 
-<a class="callbar" href={site.phoneHref}><PhoneIcon />Call {site.phone}</a>
+<a class="callbar" href={site.phoneHref} data-callbar><PhoneIcon />Call {site.phone}</a>
+
+<script>
+  // Hide the bar while the hero's own call button is visible.
+  const bar = document.querySelector<HTMLElement>('[data-callbar]');
+  const heroCall = document.querySelector('[data-hero-call]');
+
+  if (bar && heroCall && 'IntersectionObserver' in window) {
+    let first = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        bar.toggleAttribute('data-hidden', entry.isIntersecting);
+        if (first) {
+          first = false;
+          // Skip the slide-out animation on page load.
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => bar.setAttribute('data-ready', '')),
+          );
+        }
+      },
+      // Ignore the area covered by the fixed mobile header.
+      { rootMargin: '-68px 0px 0px 0px' },
+    );
+    observer.observe(heroCall);
+  }
+</script>
 
 <style>
   .callbar {
@@ -29,6 +54,17 @@ import { site } from '../data/site';
       box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
     }
 
+    .callbar[data-ready] {
+      transition:
+        transform 250ms ease,
+        visibility 250ms;
+    }
+
+    .callbar[data-hidden] {
+      transform: translateY(calc(100% + 24px));
+      visibility: hidden;
+    }
+
     .callbar:focus-visible {
       outline-color: #fff;
       outline-offset: -6px;
@@ -37,6 +73,12 @@ import { site } from '../data/site';
     .callbar :global(svg) {
       width: 22px;
       height: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .callbar[data-ready] {
+      transition: none;
     }
   }
 </style>

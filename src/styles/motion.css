@@ -1,0 +1,217 @@
+/*
+ * Reusable motion styles.
+ *
+ * Scroll reveal (driven by src/scripts/reveal.ts):
+ *   data-reveal          fade in and slide up
+ *   data-reveal="left"   slide in from the left (up on mobile)
+ *   data-reveal="right"  slide in from the right (up on mobile)
+ *
+ * Hover and keyboard focus:
+ *   .btn                 lift (built in)
+ *   .hover-card          lift with shadow; optional .hover-arrow > span inside
+ *   .hover-zoom          frame whose image zooms
+ *   .nav-underline       growing underline inside a link
+ *   .link-arrow          arrow inside a .text-link
+ *   .field               input or textarea focus glow
+ */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-duration: 220ms;
+  --shadow-soft: 0 10px 24px rgba(11, 59, 36, 0.12);
+  --shadow-btn: 0 6px 14px rgba(0, 0, 0, 0.16);
+  --lift-card: -4px;
+  --lift-btn: -2px;
+  --nudge: 4px;
+  --zoom: 1.04;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-duration: 0ms;
+    --lift-card: 0px;
+    --lift-btn: 0px;
+    --nudge: 0px;
+    --zoom: 1;
+  }
+}
+
+/* Scroll reveal. Content stays visible unless the script marks it. */
+main {
+  overflow-x: clip;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal='left'] {
+    --reveal-from: -24px 0;
+  }
+
+  [data-reveal='right'] {
+    --reveal-from: 24px 0;
+  }
+
+  [data-reveal-state='pending'] {
+    opacity: 0;
+  }
+
+  [data-reveal-state='in'] {
+    animation: reveal 500ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+  }
+
+  @media (max-width: 900px) {
+    [data-reveal='left'],
+    [data-reveal='right'] {
+      --reveal-from: 0 20px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: var(--reveal-from, 0 20px);
+  }
+}
+
+/* Each effect reads its active values from custom properties. */
+.btn {
+  transform: translateY(var(--y, 0px));
+  box-shadow: var(--shadow, none);
+  transition:
+    transform var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease,
+    background-color var(--hover-duration) ease,
+    color var(--hover-duration) ease;
+}
+
+.hover-card {
+  transform: translateY(var(--y, 0px));
+  box-shadow: var(--shadow, none);
+  border-color: var(--border, var(--color-line-soft));
+  transition:
+    transform var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease,
+    border-color var(--hover-duration) ease;
+}
+
+.hover-arrow {
+  background: var(--arrow-bg, var(--color-mint-soft));
+  color: var(--arrow-fg, var(--color-green));
+  transition:
+    background-color var(--hover-duration) ease,
+    color var(--hover-duration) ease;
+}
+
+.hover-arrow > span,
+.link-arrow {
+  display: inline-block;
+  transform: translateX(var(--x, 0px));
+  transition: transform var(--hover-duration) ease;
+}
+
+.hover-zoom {
+  overflow: hidden;
+}
+
+.hover-zoom img {
+  transform: scale(var(--scale, 1));
+  transition: transform 250ms ease;
+}
+
+.nav-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-green);
+  transform: scaleX(var(--line, 0));
+  transform-origin: left;
+  transition: transform var(--hover-duration) ease;
+}
+
+[aria-current='page'] .nav-underline {
+  --line: 1;
+}
+
+.field {
+  border-color: var(--color-field-line);
+  transition:
+    border-color var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease;
+}
+
+.field:focus {
+  border-color: var(--color-green-dark);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-green) 20%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+
+/* Active state: keyboard focus everywhere, hover only with a mouse. */
+.btn:focus-visible {
+  --y: var(--lift-btn);
+  --shadow: var(--shadow-btn);
+}
+
+.hover-card:focus-visible {
+  --y: var(--lift-card);
+  --shadow: var(--shadow-soft);
+  --border: var(--color-green);
+  --arrow-bg: var(--color-green-dark);
+  --arrow-fg: #fff;
+  --x: var(--nudge);
+}
+
+.hover-zoom:focus-within,
+:focus-visible .hover-zoom {
+  --scale: var(--zoom);
+}
+
+:focus-visible .nav-underline {
+  --line: 1;
+}
+
+.text-link:focus-visible {
+  --x: var(--nudge);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    --y: var(--lift-btn);
+    --shadow: var(--shadow-btn);
+  }
+
+  .hover-card:hover {
+    --y: var(--lift-card);
+    --shadow: var(--shadow-soft);
+    --border: var(--color-green);
+    --arrow-bg: var(--color-green-dark);
+    --arrow-fg: #fff;
+    --x: var(--nudge);
+  }
+
+  .hover-zoom:hover,
+  :hover > .hover-zoom {
+    --scale: var(--zoom);
+  }
+
+  :hover > .nav-underline {
+    --line: 1;
+  }
+
+  .text-link:hover {
+    --x: var(--nudge);
+  }
+}
+
+.btn:active {
+  --y: 0px;
+  --shadow: none;
+}

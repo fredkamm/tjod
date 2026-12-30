@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { navLinks, site } from '../data/site';
 
-const year = new Date().getFullYear();
+const year = Math.max(2027, new Date().getFullYear());
 ---
 
 <footer>
@@ -26,8 +26,8 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
     <div class="legal">
-      <span>© {year} {site.brandName}. All rights reserved.</span>
-      <span>{site.legalName}</span>
+      <span class="copyright">© {year} {site.legalName}</span>
+      <span>All rights reserved.</span>
     </div>
   </div>
 </footer>
@@ -84,15 +84,22 @@ const year = new Date().getFullYear();
 
   .legal {
     width: 100%;
-    border-top: 1px solid var(--color-line-soft);
-    padding-top: 18px;
-    margin-top: 10px;
+    border-top: 1px solid var(--color-line);
+    padding-top: 24px;
+    margin-top: 12px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px 24px;
     color: var(--color-muted);
-    font-size: 13px;
+    font-size: 14px;
+    letter-spacing: 0.01em;
     flex-wrap: wrap;
+  }
+
+  .copyright {
+    color: var(--color-forest);
+    font-weight: 500;
   }
 
   @media (max-width: 900px) {
@@ -116,8 +123,13 @@ const year = new Date().getFullYear();
     }
 
     .legal {
+      flex-direction: column;
       justify-content: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding-top: 22px;
       text-align: center;
+      text-wrap: balance;
     }
   }
 </style>

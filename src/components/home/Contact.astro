@@ -6,13 +6,19 @@ import { site } from '../../data/site';
 <section class="contact-shell" id="contact">
   <div class="contact on-dark">
     <div>
-      <div class="eyebrow">Get in touch</div>
-      <h2>Let's Get It Done.</h2>
-      <a class="phone" href={site.phoneHref}>{site.phone}</a>
-      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-      <p class="area">Serving {site.serviceArea}</p>
+      <div data-reveal>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let's Get It Done.</h2>
+      </div>
+      <div data-reveal>
+        <a class="phone" href={site.phoneHref}>{site.phone}</a>
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="area">Serving {site.serviceArea}</p>
+      </div>
     </div>
-    <ContactForm styled />
+    <div data-reveal>
+      <ContactForm styled />
+    </div>
   </div>
 </section>
 
@@ -60,6 +66,29 @@ import { site } from '../../data/site';
   .area {
     margin: 24px 0 0;
     color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (min-width: 1181px) {
+    h2 {
+      font-size: clamp(52px, 4.2vw, 70px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .phone {
+      font-size: clamp(36px, 2.9vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .email {
+      font-size: 20px;
+    }
+
+    .area {
+      font-size: 17px;
+    }
   }
 
   @media (max-width: 1180px) {

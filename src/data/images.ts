@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import logoSrc from '../assets/brand/handyman_logo.png';
-import heroMain from '../assets/images/carousel/kitchen_6.webp';
-import heroInset from '../assets/images/decks/deck_4.webp';
-import frontDoor from '../assets/images/windows/doors_2.webp';
-import vanity from '../assets/images/bathroom/IMG_2019.webp';
-import shower from '../assets/images/carousel/bathroom.webp';
-import aboutPhoto from '../assets/images/carousel/kitchen_1.webp';
+import heroMain from '../assets/images/kitchen/cleaned-up/kitchen-hardwood-floor.png';
+import heroInset from '../assets/images/decks/cleaned-up/backyard-deck.png';
+import barCabinets from '../assets/images/kitchen/cleaned-up/bar-cabinets-tile.png';
+import vanity from '../assets/images/bathroom/cleaned-up/double-vanity.png';
+import shower from '../assets/images/bathroom/cleaned-up/glass-shower-tile.png';
+import frontDoor from '../assets/images/windows/cleaned-up/front-door-installation.png';
 import { site } from './site';
 
 export type SiteImage = {
@@ -33,20 +33,20 @@ export const homeImages: {
 } = {
   heroMain: {
     src: heroMain,
-    alt: 'Kitchen interior',
+    alt: 'Hardwood floor, white cabinets, and island lighting',
     position: '50% 50%',
   },
   heroInset: {
     src: heroInset,
-    alt: 'Outdoor deck',
+    alt: 'Backyard wood deck with white railings',
   },
   work: [
     {
-      src: frontDoor,
-      alt: 'Newly installed front door',
-      title: 'Front Door Installation',
-      caption: 'Windows & Doors',
-      position: '50% 65%',
+      src: barCabinets,
+      alt: 'Built-in bar cabinets with herringbone tile and a small sink',
+      title: 'Cabinet & Tile Installation',
+      caption: 'Cabinets & Tile',
+      position: '50% 50%',
     },
     {
       src: vanity,
@@ -64,8 +64,8 @@ export const homeImages: {
     },
   ],
   about: {
-    src: aboutPhoto,
-    alt: 'Kitchen with work completed by Tom',
+    src: frontDoor,
+    alt: 'Wood front door with an oval glass panel and stone surround',
     position: '50% 50%',
   },
 };
