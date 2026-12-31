@@ -1,0 +1,123 @@
+---
+import Photo from './Photo.astro';
+import type { HeaderImage } from '../data/images';
+
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  image: HeaderImage;
+}
+
+const { label, title, text, image } = Astro.props;
+const { position = '50% 50%', mobilePosition = position } = image;
+---
+
+<section class="page-header on-dark">
+  <div
+    class="photo"
+    style={`--position: ${position}; --mobile-position: ${mobilePosition};`}
+  >
+    <Photo
+      image={{ src: image.src, alt: image.alt }}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 900px) 100vw, 60vw"
+      priority
+    />
+  </div>
+  <div class="wrap content">
+    <div class="eyebrow">{label}</div>
+    <h1>{title}</h1>
+    <p>{text}</p>
+  </div>
+</section>
+
+<style>
+  .page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 470px;
+    padding: 64px 0;
+    background: var(--color-forest);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 60%;
+  }
+
+  .photo :global(img) {
+    object-position: var(--position);
+  }
+
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      var(--color-forest) 0%,
+      color-mix(in srgb, var(--color-forest) 70%, transparent) 22%,
+      transparent 55%
+    );
+  }
+
+  .content {
+    position: relative;
+    width: 100%;
+  }
+
+  h1 {
+    max-width: 620px;
+    margin: 18px 0 22px;
+    font-size: 76px;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 510px;
+    font-size: 20px;
+  }
+
+  @media (max-width: 1180px) {
+    h1 {
+      font-size: 60px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .page-header {
+      display: block;
+      min-height: 0;
+      padding: 246px 0 36px;
+    }
+
+    .photo {
+      inset: 0 0 auto;
+      width: 100%;
+      height: 285px;
+    }
+
+    .photo :global(img) {
+      object-position: var(--mobile-position);
+    }
+
+    .photo::after {
+      background: linear-gradient(to bottom, transparent 50%, var(--color-forest) 92%);
+    }
+
+    h1 {
+      margin: 12px 0 14px;
+      font-size: 44px;
+    }
+
+    p {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -1,28 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { serviceGroups, services } from '../data/services';
-import { site } from '../data/site';
-
-const serviceNames = services.map((service) => service.title).join(', ');
+import PageHeader from '../components/PageHeader.astro';
+import ServiceRow from '../components/services/ServiceRow.astro';
+import CallPanel from '../components/CallPanel.astro';
+import { servicesImages } from '../data/images';
+import { serviceRows, servicesPage } from '../data/services';
 ---
 
-<BaseLayout title="Services" description={`${site.brandName} services: ${serviceNames}.`}>
-  <h1>Services</h1>
-  <p>
-    {`${site.brandName} handles repairs, replacements, installations, and maintenance across ${site.serviceArea}.`}
-  </p>
-  {
-    serviceGroups.map((group) => (
-      <section>
-        <h2>{group.title}</h2>
-        {group.services.map((service) => (
-          <section id={service.slug}>
-            <h3>{service.title}</h3>
-            <p>{service.summary}</p>
-            <p>{service.details}</p>
-          </section>
-        ))}
-      </section>
-    ))
-  }
+<BaseLayout title={servicesPage.title} description={servicesPage.description}>
+  <div class="home">
+    <PageHeader {...servicesPage.header} image={servicesImages.header} />
+    {serviceRows.map((row) => <ServiceRow {...row} />)}
+    <CallPanel {...servicesPage.callPanel} />
+  </div>
 </BaseLayout>
