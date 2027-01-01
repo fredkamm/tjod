@@ -8,6 +8,8 @@ import shower from '../assets/images/bathroom/cleaned-up/glass-shower-tile.png';
 import frontDoor from '../assets/images/windows/cleaned-up/front-door-installation.png';
 // Services page header photo
 import servicesHeader from '../assets/images/windows/cleaned-up/window-stone-siding.png';
+// Our Work page header photo
+import galleryHeader from '../assets/images/carousel/deck.webp';
 import tvMounted from '../assets/images/walls/cleaned-up/tv-mounted.png';
 import bathroomSink from '../assets/images/bathroom/cleaned-up/bathroom-sink.png';
 import ceilingFan from '../assets/images/walls/cleaned-up/ceiling-fan-carpet.png';
@@ -30,6 +32,7 @@ export type HeaderImage = SiteImage & {
 export type WorkImage = SiteImage & {
   title: string;
   caption: string;
+  href: string;
 };
 
 export const logo: SiteImage = {
@@ -58,6 +61,7 @@ export const homeImages: {
       alt: 'Built-in bar cabinets with herringbone tile and a small sink',
       title: 'Cabinet & Tile Installation',
       caption: 'Cabinets & Tile',
+      href: '/gallery/#cabinets-tile',
       position: '50% 50%',
     },
     {
@@ -65,6 +69,7 @@ export const homeImages: {
       alt: 'Bathroom vanity with fixtures and lighting',
       title: 'Vanity & Fixture Installation',
       caption: 'Plumbing & Lighting',
+      href: '/gallery/#plumbing-electrical',
       position: '50% 62%',
     },
     {
@@ -72,6 +77,7 @@ export const homeImages: {
       alt: 'Tiled shower with fixtures',
       title: 'Shower Tile & Fixtures',
       caption: 'Flooring & Tile',
+      href: '/gallery/#cabinets-tile',
       position: '50% 60%',
     },
   ],
@@ -79,6 +85,17 @@ export const homeImages: {
     src: frontDoor,
     alt: 'Wood front door with an oval glass panel and stone surround',
     position: '50% 50%',
+  },
+};
+
+export const galleryImages: {
+  header: HeaderImage;
+} = {
+  header: {
+    src: galleryHeader,
+    alt: 'Raised deck with stairs on a two-story house',
+    position: '50% 55%',
+    mobilePosition: '50% 50%',
   },
 };
 

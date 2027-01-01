@@ -1,0 +1,135 @@
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <button class="close" type="button" data-lightbox-close aria-label="Close photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+  <img data-lightbox-image alt="" />
+  <p data-lightbox-caption></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const image = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+  if (dialog && image && caption && closeButton) {
+    let opener: HTMLElement | null = null;
+    let startX = 0;
+    let startY = 0;
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const photo = button.querySelector('img');
+        if (!photo) return;
+        opener = button;
+        image.src = photo.currentSrc || photo.src;
+        image.alt = photo.alt;
+        caption.textContent = button.dataset.caption ?? '';
+        dialog.showModal();
+        closeButton.focus();
+      });
+    });
+
+    closeButton.addEventListener('click', close);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      opener?.focus();
+      opener = null;
+    });
+
+    dialog.addEventListener(
+      'touchstart',
+      (event) => {
+        const touch = event.changedTouches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener(
+      'touchend',
+      (event) => {
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)) close();
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 56px 20px 28px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(11, 20, 16, 0.92);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 14px;
+  }
+
+  .lightbox img {
+    max-width: min(1100px, 92vw);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .lightbox p {
+    margin: 0;
+    max-width: 40rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 16px;
+  }
+
+  .close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-forest);
+    cursor: pointer;
+  }
+
+  .close svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .close:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+import Photo from '../Photo.astro';
+import type { GalleryCategory } from '../../data/gallery';
+
+interface Props {
+  category: GalleryCategory;
+  index: number;
+}
+
+const { category, index } = Astro.props;
+const flipped = index % 2 === 1;
+const [featured, ...tiles] = category.images;
+---
+
+<section id={category.id} class:list={['work-section', { flipped }]}>
+  <div class="wrap">
+    <div class="top">
+      <figure class="featured" data-reveal={flipped ? 'right' : 'left'}>
+        <button
+          class="frame hover-zoom"
+          type="button"
+          data-lightbox-open
+          data-caption={featured.caption}
+          aria-label={`View larger photo: ${featured.caption}`}
+        >
+          <Photo image={featured} sizes="(max-width: 900px) 100vw, 60vw" />
+        </button>
+        <figcaption>{featured.caption}</figcaption>
+      </figure>
+      <div class="copy" data-reveal>
+        <h2>{category.title}</h2>
+        <p>{category.description}</p>
+      </div>
+    </div>
+    <div class="tiles">
+      {
+        tiles.map((image) => (
+          <figure data-reveal>
+            <button
+              class="frame hover-zoom"
+              type="button"
+              data-lightbox-open
+              data-caption={image.caption}
+              aria-label={`View larger photo: ${image.caption}`}
+            >
+              <Photo image={image} sizes="(max-width: 900px) 50vw, 400px" />
+            </button>
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-section {
+    padding: 72px 0;
+    background: #fff;
+  }
+
+  .work-section.flipped {
+    background: var(--color-sage);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .flipped .featured {
+    order: 1;
+  }
+
+  .copy h2 {
+    font-size: 46px;
+    color: var(--color-forest);
+    text-wrap: balance;
+  }
+
+  .copy p {
+    margin-top: 18px;
+    font-size: 19px;
+    color: var(--color-body);
+  }
+
+  .frame {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--color-placeholder);
+    cursor: zoom-in;
+  }
+
+  .frame:focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  .featured .frame {
+    height: 480px;
+    border-radius: 24px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .tiles .frame {
+    height: 260px;
+    border-radius: 20px;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .work-section {
+      padding: 48px 0;
+    }
+
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .flipped .featured {
+      order: 0;
+    }
+
+    .copy h2 {
+      font-size: 34px;
+    }
+
+    .copy p {
+      margin-top: 12px;
+      font-size: 17px;
+    }
+
+    .featured .frame {
+      height: 300px;
+      border-radius: 20px;
+    }
+
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
+      margin-top: 28px;
+    }
+
+    .tiles .frame {
+      height: 180px;
+    }
+
+    figcaption {
+      font-size: 14px;
+    }
+  }
+</style>

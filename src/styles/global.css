@@ -165,3 +165,9 @@
     }
   }
 }
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}

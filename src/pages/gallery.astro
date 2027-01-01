@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import PageHeader from '../components/PageHeader.astro';
+import WorkSection from '../components/gallery/WorkSection.astro';
+import PhotoLightbox from '../components/gallery/PhotoLightbox.astro';
+import CallPanel from '../components/CallPanel.astro';
+import { galleryImages } from '../data/images';
+import { galleryCategories, galleryPage } from '../data/gallery';
 ---
 
-<BaseLayout
-  title="Our Work"
-  description={`Project photos from ${site.brandName} in ${site.serviceArea}.`}
->
-  <h1>Our Work</h1>
-  <p>Project photos will appear here once they are added to the image library.</p>
+<BaseLayout title={galleryPage.title} description={galleryPage.description}>
+  <div class="home">
+    <PageHeader {...galleryPage.header} image={galleryImages.header} />
+    {galleryCategories.map((category, index) => <WorkSection category={category} index={index} />)}
+    <CallPanel {...galleryPage.callPanel} />
+    <PhotoLightbox />
+  </div>
 </BaseLayout>

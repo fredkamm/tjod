@@ -15,15 +15,17 @@ import { homeImages } from '../../data/images';
     <div class="cards">
       {
         homeImages.work.map((item) => (
-          <figure data-reveal>
-            <div class="photo hover-zoom">
-              <Photo image={item} sizes="(max-width: 900px) 100vw, 360px" />
-            </div>
-            <figcaption>
-              <b>{item.title}</b>
-              <span>{item.caption}</span>
-            </figcaption>
-          </figure>
+          <a class="card" href={item.href} data-reveal>
+            <figure>
+              <div class="photo hover-zoom">
+                <Photo image={item} sizes="(max-width: 900px) 100vw, 360px" />
+              </div>
+              <figcaption>
+                <b>{item.title}</b>
+                <span>{item.caption}</span>
+              </figcaption>
+            </figure>
+          </a>
         ))
       }
     </div>
@@ -51,6 +53,10 @@ import { homeImages } from '../../data/images';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
+  }
+
+  .card {
+    color: inherit;
   }
 
   .photo {
