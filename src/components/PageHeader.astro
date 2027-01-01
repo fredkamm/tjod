@@ -21,6 +21,8 @@ const { position = '50% 50%', mobilePosition = position } = image;
     <Photo
       image={{ src: image.src, alt: image.alt }}
       widths={[480, 800, 1200, 1600]}
+      width={1600}
+      quality={70}
       sizes="(max-width: 900px) 100vw, 60vw"
       priority
     />

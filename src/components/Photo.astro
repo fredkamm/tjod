@@ -6,16 +6,20 @@ interface Props {
   image: SiteImage;
   sizes: string;
   widths?: number[];
+  width?: number;
+  quality?: number;
   priority?: boolean;
 }
 
-const { image, sizes, widths = [480, 800, 1200], priority = false } = Astro.props;
+const { image, sizes, widths = [480, 800, 1200], width, quality, priority = false } = Astro.props;
 ---
 
 <Image
   src={image.src}
   alt={image.alt}
   widths={widths}
+  width={width}
+  quality={quality}
   sizes={sizes}
   class="cover"
   style={image.position ? `object-position: ${image.position}` : undefined}

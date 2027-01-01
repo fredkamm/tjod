@@ -166,4 +166,18 @@ const [featured, ...tiles] = category.images;
       font-size: 14px;
     }
   }
+
+  @media (min-width: 561px) and (max-width: 900px) {
+    .featured .frame,
+    .tiles .frame {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .work-section.flipped .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+  }
 </style>

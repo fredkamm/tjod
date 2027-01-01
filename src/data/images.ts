@@ -3,17 +3,15 @@ import logoSrc from '../assets/brand/handyman_logo.png';
 import heroMain from '../assets/images/kitchen/cleaned-up/kitchen-hardwood-floor.png';
 import heroInset from '../assets/images/decks/cleaned-up/backyard-deck.png';
 import barCabinets from '../assets/images/kitchen/cleaned-up/bar-cabinets-tile.png';
-import vanity from '../assets/images/bathroom/cleaned-up/double-vanity.png';
-import shower from '../assets/images/bathroom/cleaned-up/glass-shower-tile.png';
 import frontDoor from '../assets/images/windows/cleaned-up/front-door-installation.png';
 // Services page header photo
 import servicesHeader from '../assets/images/windows/cleaned-up/window-stone-siding.png';
 // Our Work page header photo
-import galleryHeader from '../assets/images/carousel/deck.webp';
+import galleryHeader from '../assets/images/decks/cleaned-up/full-house-view.png';
 import tvMounted from '../assets/images/walls/cleaned-up/tv-mounted.png';
 import bathroomSink from '../assets/images/bathroom/cleaned-up/bathroom-sink.png';
 import ceilingFan from '../assets/images/walls/cleaned-up/ceiling-fan-carpet.png';
-import flooring from '../assets/images/flooring/Clean-up/wood-flooring-empty-room.png';
+import flooring from '../assets/images/flooring/cleaned-up/wood-flooring-empty-room.png';
 import slidingDoor from '../assets/images/windows/cleaned-up/sliding-glass-door.png';
 import { site } from './site';
 
@@ -65,20 +63,19 @@ export const homeImages: {
       position: '50% 50%',
     },
     {
-      src: vanity,
-      alt: 'Bathroom vanity with fixtures and lighting',
-      title: 'Vanity & Fixture Installation',
+      src: ceilingFan,
+      alt: 'Ceiling fan and recessed lighting',
+      title: 'Ceiling Fan Installation',
       caption: 'Plumbing & Lighting',
       href: '/gallery/#plumbing-electrical',
-      position: '50% 62%',
     },
     {
-      src: shower,
-      alt: 'Tiled shower with fixtures',
-      title: 'Shower Tile & Fixtures',
+      src: flooring,
+      alt: 'Glossy wood flooring in an empty room',
+      title: 'Flooring Installation & Repair',
       caption: 'Flooring & Tile',
-      href: '/gallery/#cabinets-tile',
-      position: '50% 60%',
+      href: '/gallery/#flooring',
+      position: '50% 50%',
     },
   ],
   about: {
